@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EFE4;
+    --pebble:#EDE6D6;
+    --backwater:#2F4A3D;
+    --leaf:#5C7A4F;
+    --brass:#B8863C;
+    --ink:#2A2620;
+    --line: rgba(42,38,32,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px; margin:0 auto; padding:0 20px 60px;}
+
+  /* ---- Header ---- */
+  header{
+    text-align:center;
+    padding:44px 20px 30px;
+    background: linear-gradient(180deg, var(--backwater) 0%, #263f34 100%);
+    color:var(--cream);
+    border-radius:0 0 28px 28px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:14px;
+    background: repeating-linear-gradient(115deg, var(--leaf) 0 18px, transparent 18px 36px);
+    opacity:0.35;
+  }
+  .logo-placeholder{
+    width:76px; height:76px; margin:0 auto 16px;
+    border:1.5px dashed rgba(244,239,228,0.5);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    color:rgba(244,239,228,0.6);
+  }
+  header h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:2rem;
+    letter-spacing:0.01em;
+  }
+  header p.tagline{
+    margin-top:8px;
+    font-size:0.85rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color: #C9D6BE;
+  }
+
+  /* ---- Category nav ---- */
+  nav.jump{
+    display:flex; gap:8px; overflow-x:auto;
+    padding:18px 0 4px;
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  nav.jump::-webkit-scrollbar{display:none;}
+  nav.jump a{
+    flex:0 0 auto;
+    font-size:0.78rem; letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--backwater);
+    background:var(--pebble);
+    padding:8px 14px;
+    border-radius:999px;
+    text-decoration:none;
+    border:1px solid var(--line);
+  }
+
+  /* ---- Category sections ---- */
+  section.category{ padding-top:34px; scroll-margin-top:16px; }
+  .cat-heading{
+    display:flex; align-items:baseline; gap:12px;
+    margin-bottom:6px;
+  }
+  .cat-heading h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.4rem;
+    color:var(--backwater);
+  }
+  .cat-heading .leaf-mark{
+    color:var(--brass); font-size:1rem;
+  }
+  .cat-note{
+    font-size:0.82rem;
+    color:#6b6656;
+    margin-bottom:14px;
+  }
+
+  .item{
+    display:flex; justify-content:space-between; gap:14px;
+    padding:14px 0;
+    border-top:1px solid var(--line);
+  }
+  .item:last-child{ }
+  .item-name{
+    font-weight:600; font-size:1rem; color:var(--ink);
+  }
+  .item-desc{
+    font-size:0.84rem; color:#6b6656; margin-top:3px; line-height:1.4;
+  }
+  .item-tags{ font-size:0.72rem; color:var(--leaf); margin-top:4px; letter-spacing:0.03em;}
+  .price{
+    font-family:'Fraunces', serif;
+    font-weight:600; font-size:1.02rem;
+    color:var(--brass);
+    white-space:nowrap;
+    align-self:flex-start;
+    padding-top:1px;
+  }
+
+  /* ---- divider ---- */
+  .wave-divider{
+    text-align:center; color:var(--leaf); opacity:0.5;
+    letter-spacing:10px; font-size:0.8rem; margin:30px 0 0;
+  }
+
+  footer{
+    margin-top:46px;
+    text-align:center;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    font-size:0.8rem;
+    color:#6b6656;
+    padding-bottom:70px;
+  }
+  footer .name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--backwater);
+    font-size:1rem;
+    margin-bottom:4px;
+  }
+
+  /* ---- Order button per item ---- */
+  .item{ cursor:pointer; }
+  .item:active{ background:rgba(92,122,79,0.08); }
+  .item-main{ flex:1; }
+  .order-tap{
+    font-size:0.68rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:#25D366;
+    margin-top:6px;
+    display:flex; align-items:center; gap:4px;
+    font-weight:600;
+  }
+  .order-tap svg{ width:12px; height:12px; fill:#25D366; }
+
+  /* ---- Floating WhatsApp order button ---- */
+  .wa-float{
+    position:fixed;
+    left:50%; bottom:18px; transform:translateX(-50%);
+    background:#25D366;
+    color:#fff;
+    border:none;
+    padding:13px 26px;
+    border-radius:999px;
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:0.9rem;
+    display:flex; align-items:center; gap:8px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.22);
+    text-decoration:none;
+    z-index:50;
+    max-width:90vw;
+  }
+  .wa-float svg{ width:18px; height:18px; fill:#fff; flex-shrink:0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-placeholder">LOGO</div>
+  <h1>Restaurant Name</h1>
+  <p class="tagline">Kerala Kitchen &middot; Backwater Flavours</p>
+</header>
+
+<div class="wrap">
+
+  <nav class="jump">
+    <a href="#starters">Starters</a>
+    <a href="#mains">Mains</a>
+    <a href="#sadya">Sadya</a>
+    <a href="#drinks">Drinks</a>
+    <a href="#desserts">Desserts</a>
+  </nav>
+
+  <section class="category" id="starters">
+    <div class="cat-heading"><h2>Starters</h2><span class="leaf-mark">🌿</span></div>
+    <p class="cat-note">Replace with your actual dishes and prices</p>
+
+    <div class="item" onclick="orderItem('Kappa &amp; Meen Vevichathu bites', '₹220')">
+      
+        <div class="item-name">Kappa &amp; Meen Vevichathu bites</div>
+        <div class="item-desc">Tapioca cubes with spicy tamarind fish curry dip</div>
+        <div class="item-tags">Spicy · Non-Veg</div>
+        <div class="order-tap"><svg viewBox="0 0 24 24"><path d="M17.6 6.3A8.6 8.6 0 0 0 12 4a8.7 8.7 0 0 0-7.5 13l-1 3.7 3.8-1A8.7 8.7 0 0 0 12 20.6a8.6 8.6 0 0 0 8.6-8.6 8.6 8.6 0 0 0-3-5.7zM12 19a7 7 0 0 1-3.6-1l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 1 1 12 19zm3.9-5.2c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.6 5.6 0 0 1-2.8-2.4c-.2-.4.2-.4.6-1.3.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.4 3.9c1.5.6 1.8.5 2.1.5a1.8 1.8 0 0 0 1.2-.9 1.5 1.5 0 0 0 .1-.9c-.1-.1-.2-.2-.5-.3z"/></svg>Tap to order</div>
+      </div>
+      <div class="price">₹220</div>
+    </div>
+
+    <div class="item" onclick="orderItem('Banana Flower Vada', '₹180')">
+      
+        <div class="item-name">Banana Flower Vada</div>
+        <div class="item-desc">Crisp lentil fritters, coconut chutney</div>
+        <div class="item-tags">Veg</div>
+        <div class="order-tap"><svg viewBox="0 0 24 24"><path d="M17.6 6.3A8.6 8.6 0 0 0 12 4a8.7 8.7 0 0 0-7.5 13l-1 3.7 3.8-1A8.7 8.7 0 0 0 12 20.6a8.6 8.6 0 0 0 8.6-8.6 8.6 8.6 0 0 0-3-5.7zM12 19a7 7 0 0 1-3.6-1l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 1 1 12 19zm3.9-5.2c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.6 5.6 0 0 1-2.8-2.4c-.2-.4.2-.4.6-1.3.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.4 3.9c1.5.6 1.8.5 2.1.5a1.8 1.8 0 0 0 1.2-.9 1.5 1.5 0 0 0 .1-.9c-.1-.1-.2-.2-.5-.3z"/></svg>Tap to order</div>
+      </div>
+      <div class="price">₹180</div>
+    </div>
+
+    <div class="item" onclick="orderItem('Prawn Sukka', '₹340')">
+      
+        <div class="item-name">Prawn Sukka</div>
+        <div class="item-desc">Pan roasted prawns, coconut, curry leaf</div>
+        <div class="item-tags">Non-Veg</div>
+        <div class="order-tap"><svg viewBox="0 0 24 24"><path d="M17.6 6.3A8.6 8.6 0 0 0 12 4a8.7 8.7 0 0 0-7.5 13l-1 3.7 3.8-1A8.7 8.7 0 0 0 12 20.6a8.6 8.6 0 0 0 8.6-8.6 8.6 8.6 0 0 0-3-5.7zM12 19a7 7 0 0 1-3.6-1l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 1 1 12 19zm3.9-5.2c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.6 5.6 0 0 1-2.8-2.4c-.2-.4.2-.4.6-1.3.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.4 3.9c1.5.6 1.8.5 2.1.5a1.8 1.8 0 0 0 1.2-.9 1.5 1.5 0 0 0 .1-.9c-.1-.1-.2-.2-.5-.3z"/></svg>Tap to order</div>
+      </div>
+      <div class="price">₹340</div>
+    </div>
+  </section>
+
+  <p class="wave-divider">〰 〰 〰</p>
+
+  <section class="category" id="mains">
+    <div class="cat-heading"><h2>Mains</h2><span class="leaf-mark">🌿</span></div>
+
+    <div class="item" onclick="orderItem('Kerala Fish Curry', '₹380')">
+      
+        <div class="item-name">Kerala Fish Curry</div>
+        <div class="item-desc">Kokum, coconut milk, served with kappa</div>
+        <div class="order-tap"><svg viewBox="0 0 24 24"><path d="M17.6 6.3A8.6 8.6 0 0 0 12 4a8.7 8.7 0 0 0-7.5 13l-1 3.7 3.8-1A8.7 8.7 0 0 0 12 20.6a8.6 8.6 0 0 0 8.6-8.6 8.6 8.6 0 0 0-3-5.7zM12 19a7 7 0 0 1-3.6-1l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 1 1 12 19zm3.9-5.2c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.6 5.6 0 0 1-2.8-2.4c-.2-.4.2-.4.6-1.3.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.4 3.9c1.5.6 1.8.5 2.1.5a1.8 1.8 0 0 0 1.2-.9 1.5 1.5 0 0 0 .1-.9c-.1-.1-.2-.2-.5-.3z"/></svg>Tap to order</div>
+      </div>
+      <div class="price">₹380</div>
+    </div>
+
+    <div class="item" onclick="orderItem('Malabar Chicken Biryani', '₹340')">
+      
+        <div class="item-name">Malabar Chicken Biryani</div>
+        <div class="item-desc">Short grain rice, house masala, raita</div>
+        <div class="order-tap"><svg viewBox="0 0 24 24"><path d="M17.6 6.3A8.6 8.6 0 0 0 12 4a8.7 8.7 0 0 0-7.5 13l-1 3.7 3.8-1A8.7 8.7 0 0 0 12 20.6a8.6 8.6 0 0 0 8.6-8.6 8.6 8.6 0 0 0-3-5.7zM12 19a7 7 0 0 1-3.6-1l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 1 1 12 19zm3.9-5.2c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.6 5.6 0 0 1-2.8-2.4c-.2-.4.2-.4.6-1.3.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.4 3.9c1.5.6 1.8.5 2.1.5a1.8 1.8 0 0 0 1.2-.9 1.5 1.5 0 0 0 .1-.9c-.1-.1-.2-.2-.5-.3z"/></svg>Tap to order</div>
+      </div>
+      <div class="price">₹340</div>
+    </div>
+
+    <div class="item" onclick="orderItem('Avial', '₹260')">
+      
+        <div class="item-name">Avial</div>
+        <div class="item-desc">Mixed vegetables in coconut yogurt gravy</div>
+        <div class="item-tags">Veg</div>
+        <div class="order-tap"><svg viewBox="0 0 24 24"><path d="M17.6 6.3A8.6 8.6 0 0 0 12 4a8.7 8.7 0 0 0-7.5 13l-1 3.7 3.8-1A8.7 8.7 0 0 0 12 20.6a8.6 8.6 0 0 0 8.6-8.6 8.6 8.6 0 0 0-3-5.7zM12 19a7 7 0 0 1-3.6-1l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 1 1 12 19zm3.9-5.2c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.6 5.6 0 0 1-2.8-2.4c-.2-.4.2-.4.6-1.3.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.4 3.9c1.5.6 1.8.5 2.1.5a1.8 1.8 0 0 0 1.2-.9 1.5 1.5 0 0 0 .1-.9c-.1-.1-.2-.2-.5-.3z"/></svg>Tap to order</div>
+      </div>
+      <div class="price">₹260</div>
+    </div>
+  </section>
+
+  <p class="wave-divider">〰 〰 〰</p>
+
+  <section class="category" id="sadya">
+    <div class="cat-heading"><h2>Sadya Spread</h2><span class="leaf-mark">🌿</span></div>
+    <p class="cat-note">Traditional banana leaf feast, serves 1</p>
+
+    <div class="item" onclick="orderItem('Onam Sadya Thali', '₹450')">
+      
+        <div class="item-name">Onam Sadya Thali</div>
+        <div class="item-desc">12+ items on banana leaf — sambar, avial, thoran, payasam &amp; more</div>
+        <div class="item-tags">Veg</div>
+        <div class="order-tap"><svg viewBox="0 0 24 24"><path d="M17.6 6.3A8.6 8.6 0 0 0 12 4a8.7 8.7 0 0 0-7.5 13l-1 3.7 3.8-1A8.7 8.7 0 0 0 12 20.6a8.6 8.6 0 0 0 8.6-8.6 8.6 8.6 0 0 0-3-5.7zM12 19a7 7 0 0 1-3.6-1l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 1 1 12 19zm3.9-5.2c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.6 5.6 0 0 1-2.8-2.4c-.2-.4.2-.4.6-1.3.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.4 3.9c1.5.6 1.8.5 2.1.5a1.8 1.8 0 0 0 1.2-.9 1.5 1.5 0 0 0 .1-.9c-.1-.1-.2-.2-.5-.3z"/></svg>Tap to order</div>
+      </div>
+      <div class="price">₹450</div>
+    </div>
+  </section>
+
+  <p class="wave-divider">〰 〰 〰</p>
+
+  <section class="category" id="drinks">
+    <div class="cat-heading"><h2>Drinks</h2><span class="leaf-mark">🌿</span></div>
+
+    <div class="item" onclick="orderItem('Sulaimani Chai', '₹90')">
+      
+        <div class="item-name">Sulaimani Chai</div>
+        <div class="item-desc">Spiced black tea, lemon</div>
+        <div class="order-tap"><svg viewBox="0 0 24 24"><path d="M17.6 6.3A8.6 8.6 0 0 0 12 4a8.7 8.7 0 0 0-7.5 13l-1 3.7 3.8-1A8.7 8.7 0 0 0 12 20.6a8.6 8.6 0 0 0 8.6-8.6 8.6 8.6 0 0 0-3-5.7zM12 19a7 7 0 0 1-3.6-1l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 1 1 12 19zm3.9-5.2c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.6 5.6 0 0 1-2.8-2.4c-.2-.4.2-.4.6-1.3.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.4 3.9c1.5.6 1.8.5 2.1.5a1.8 1.8 0 0 0 1.2-.9 1.5 1.5 0 0 0 .1-.9c-.1-.1-.2-.2-.5-.3z"/></svg>Tap to order</div>
+      </div>
+      <div class="price">₹90</div>
+    </div>
+
+    <div class="item" onclick="orderItem('Tender Coconut', '₹80')">
+      
+        <div class="item-name">Tender Coconut</div>
+        <div class="order-tap"><svg viewBox="0 0 24 24"><path d="M17.6 6.3A8.6 8.6 0 0 0 12 4a8.7 8.7 0 0 0-7.5 13l-1 3.7 3.8-1A8.7 8.7 0 0 0 12 20.6a8.6 8.6 0 0 0 8.6-8.6 8.6 8.6 0 0 0-3-5.7zM12 19a7 7 0 0 1-3.6-1l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 1 1 12 19zm3.9-5.2c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.6 5.6 0 0 1-2.8-2.4c-.2-.4.2-.4.6-1.3.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.4 3.9c1.5.6 1.8.5 2.1.5a1.8 1.8 0 0 0 1.2-.9 1.5 1.5 0 0 0 .1-.9c-.1-.1-.2-.2-.5-.3z"/></svg>Tap to order</div>
+      </div>
+      <div class="price">₹80</div>
+    </div>
+  </section>
+
+  <p class="wave-divider">〰 〰 〰</p>
+
+  <section class="category" id="desserts">
+    <div class="cat-heading"><h2>Desserts</h2><span class="leaf-mark">🌿</span></div>
+
+    <div class="item" onclick="orderItem('Ada Pradhaman', '₹150')">
+      
+        <div class="item-name">Ada Pradhaman</div>
+        <div class="item-desc">Rice flakes, jaggery, coconut milk payasam</div>
+        <div class="order-tap"><svg viewBox="0 0 24 24"><path d="M17.6 6.3A8.6 8.6 0 0 0 12 4a8.7 8.7 0 0 0-7.5 13l-1 3.7 3.8-1A8.7 8.7 0 0 0 12 20.6a8.6 8.6 0 0 0 8.6-8.6 8.6 8.6 0 0 0-3-5.7zM12 19a7 7 0 0 1-3.6-1l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 1 1 12 19zm3.9-5.2c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.6 5.6 0 0 1-2.8-2.4c-.2-.4.2-.4.6-1.3.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.4 3.9c1.5.6 1.8.5 2.1.5a1.8 1.8 0 0 0 1.2-.9 1.5 1.5 0 0 0 .1-.9c-.1-.1-.2-.2-.5-.3z"/></svg>Tap to order</div>
+      </div>
+      <div class="price">₹150</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="name">Restaurant Name</div>
+    <div>Bangalore &middot; Open 11am – 11pm</div>
+    <div style="margin-top:6px;">Prices inclusive of taxes</div>
+  </footer>
+
+</div>
+
+<a class="wa-float" id="waFloat" href="#">
+  <svg viewBox="0 0 24 24"><path d="M17.6 6.3A8.6 8.6 0 0 0 12 4a8.7 8.7 0 0 0-7.5 13l-1 3.7 3.8-1A8.7 8.7 0 0 0 12 20.6a8.6 8.6 0 0 0 8.6-8.6 8.6 8.6 0 0 0-3-5.7zM12 19a7 7 0 0 1-3.6-1l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 1 1 12 19zm3.9-5.2c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.6 5.6 0 0 1-2.8-2.4c-.2-.4.2-.4.6-1.3.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.4 3.9c1.5.6 1.8.5 2.1.5a1.8 1.8 0 0 0 1.2-.9 1.5 1.5 0 0 0 .1-.9c-.1-.1-.2-.2-.5-.3z"/></svg>
+  Order on WhatsApp
+</a>
+
+<script>
+  // ==== EDIT THIS: your WhatsApp number with country code, no + or spaces ====
+  const WHATSAPP_NUMBER = "918197689959"; // e.g. 91 + 10-digit Indian number
+
+  function buildLink(message) {
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  }
+
+  function orderItem(name, price) {
+    const message = `Hi! I'd like to order:\n\n${name} - ${price}\n\nTable/Delivery: `;
+    window.open(buildLink(message), "_blank");
+  }
+
+  // Floating button: general order enquiry
+  document.getElementById("waFloat").addEventListener("click", function(e){
+    e.preventDefault();
+    const message = "Hi! I'd like to place an order from your menu.";
+    window.open(buildLink(message), "_blank");
+  });
+</script>
+</body>
+</html>
